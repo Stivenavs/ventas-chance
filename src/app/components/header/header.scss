@@ -1,0 +1,48 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 2rem; 
+  background: linear-gradient(89.7deg, #3781FC 17.97%, #2C66C8 93.72%);
+
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  height: 267px;
+  min-width: 917;
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 2rem; 
+
+    .logo {
+      width: 90px;
+      height: 65px;
+    }
+
+    .header-right {
+      font-size: 20px;
+      font-weight: 400;
+      margin-top: 1rem;
+      opacity: 0.9;
+    }
+  }
+
+  .header-center {
+    margin-top: -1rem;
+    text-align: center;
+    
+    h1 {
+      font-size: 32px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    p {
+      font-size: 32px;
+      margin-top: 1.5rem;
+      opacity: 0.8;
+    }
+  }
+}

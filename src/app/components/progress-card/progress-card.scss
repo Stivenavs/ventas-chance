@@ -1,0 +1,129 @@
+
+.progress-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 1rem;
+  padding: 2rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 520px;
+  height: 360px;
+  //width: 100%;
+  align-items: center;
+  margin: 1rem; 
+  justify-content: center;
+
+  &.success {
+    border-color: #34c759; // verde meta diaria    
+  }
+
+  &.success-monthly {
+    border-color: #f7b731; // amarillo meta mensual
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .title {
+    font-size: 18px;
+    font-weight: 100;
+    color: #1456C3;
+  }
+
+  .date {
+    font-size: 15px;
+    color: #8BABE2;
+    background: #f1f5ff;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+  }
+}
+
+.percent {
+  font-size: 50px;
+  font-weight: bold;
+  color: #4F80D2;
+  text-align: center;
+
+  .success & {
+    color: #3AD077; // verde cuando está cumplida
+  }
+
+  &.success-monthly {
+    border-color: #f7b731; // amarillo meta mensual
+  }
+}
+
+.bar {
+  width: 446px;
+  height: 18px;
+  background: #f1f1f1;
+  border-radius: 22px;
+  overflow: hidden;
+
+
+  .fill {
+    height:18px;
+    transition: width 0.4s ease-in-out;
+  }
+
+  .success & .fill {
+    background: #3AD077; // barra verde completa
+  }
+}
+
+.message {
+  width: 447px;
+  height: 57px;
+  padding: 0.8rem;
+  font-size: 18px;
+  font-weight: bold;
+  color: #4F80D2;
+  background: #f8faff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+
+  &:hover {
+    background: #e6f0ff;
+  }
+
+  // verde si es diaria al 100%
+  .success & {
+    background: #e9fbe9;
+    //border-color: #34c759;
+    color: #34c759;
+  }
+
+  // amarillo si es mensual al 100%
+  .success-monthly & {
+    background: #fff7e6;
+    //border-color: #f7b731;
+    color: #f7b731;
+  }
+}
+
+/* ✅ Variante para Meta Mensual cumplida */
+.success-monthly {
+  border-color: #FFD43B; // borde amarillo
+
+  .percent {
+    color: #FFD43B; // número amarillo
+  }
+
+  .bar .fill {
+    background: #FFD43B !important; // barra amarilla
+  }
+
+  .message {
+    background: #FFF8E1; // fondo amarillo claro
+    //border-color: #FFD43B;
+    color: #FF9800; // texto naranja
+  }
+}

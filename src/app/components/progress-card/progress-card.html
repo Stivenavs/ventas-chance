@@ -1,0 +1,24 @@
+<div class="progress-card"
+     [ngClass]="{
+       'success': percent === 100 && type === 'daily',
+       'success-monthly': percent === 100 && type === 'monthly'
+     }">
+
+  <div class="header">
+    <h2 class="title">{{ title }}</h2>
+    <span class="date">{{ date }}</span>
+  </div>
+
+  <div class="percent">{{ percent }}%</div>
+
+  <div class="bar">
+    <div class="fill"
+         [style.width.%]="percent"
+         [style.background]="fillGradient">
+    </div>
+  </div>
+
+  <button class="message">{{ message }}</button>
+</div>
+
+

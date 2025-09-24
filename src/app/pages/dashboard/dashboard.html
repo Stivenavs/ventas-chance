@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+
+<main class="dashboard-container">
+  <div class="cards-container">
+    
+    <div  class="spinner-container" *ngIf="loading">
+      <div class="spinner"></div>      
+    </div>
+
+    <app-progress-card *ngIf="!loading"
+      [title]="dailyCard.title" 
+      [date]="dailyCard.date" 
+      [percent]="dailyCard.percent"
+      [message]="dailyCard.message" 
+      [borderColor]="dailyCard.borderColor" 
+      [fillGradient]="dailyCard.fillGradient"
+      type="daily">
+    </app-progress-card>
+    
+    <app-progress-card *ngIf="!loading"
+      [title]="monthlyCard.title" 
+      [date]="monthlyCard.date" 
+      [percent]="monthlyCard.percent"
+      [message]="monthlyCard.message" 
+      [borderColor]="monthlyCard.borderColor"
+      [fillGradient]="monthlyCard.fillGradient" 
+      type="monthly">
+    </app-progress-card>
+  </div>
+
+  <div class="footer-wrapper">
+    <app-footer *ngIf="!loading"
+      (refresh)="getDashboardData()" 
+      (logout)="onLogout()">
+    </app-footer>
+  </div>
+</main>
